@@ -1,13 +1,12 @@
-import os
+import streamlit as st
+import streamlit.components.v1 as components
 
-from flask import Flask, render_template_string
-
-app = Flask(__name__)
-
-
-@app.get("/")
-def index():
-    return render_template_string(PAGE)
+st.set_page_config(
+    page_title="UNO de Mesa",
+    page_icon="🃏",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
 
 PAGE = r'''<!doctype html>
@@ -410,5 +409,4 @@ PAGE = r'''<!doctype html>
 </html>'''
 
 
-if __name__ == "__main__":
-  app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
+components.html(PAGE, height=900, scrolling=True)
